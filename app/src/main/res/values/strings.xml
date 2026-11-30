@@ -33,6 +33,9 @@
     <string name="err_claude">Claude 인식에 실패해 기기 안 인식으로 읽었어요. (%1$s)</string>
     <string name="err_ocr">글자 인식 중 문제가 생겼어요. ‘다시 읽기’를 눌러 주세요.</string>
     <string name="need_data">먼저 명함을 찍거나 칸을 채워 주세요.</string>
+    <string name="saved_ok">연락처에 저장했어요: %1$s</string>
+    <string name="saved_cancel">저장되지 않았어요. 연락처 화면이 열리면 오른쪽 위 ‘저장’을 꼭 눌러 주세요.</string>
+    <string name="open_contact">저장한 연락처 열어 보기</string>
     <string name="no_contacts_app">연락처 앱을 찾을 수 없어요.</string>
 
     <string name="settings_title">Claude AI 인식 설정</string>

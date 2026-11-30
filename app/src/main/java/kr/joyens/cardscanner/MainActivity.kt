@@ -50,6 +50,17 @@ class MainActivity : AppCompatActivity() {
     private val takePicture = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
         if (ok) photoUri?.let { onImage(it) }
     }
+    private var savedContactUri: Uri? = null
+    private val insertContact = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val uri = r.data?.data
+        if (r.resultCode == RESULT_OK) {
+            savedContactUri = uri
+            setStatus(getString(R.string.saved_ok, read().name.ifBlank { read().company }))
+            b.btnOpenContact.visibility = if (uri != null) View.VISIBLE else View.GONE
+        } else {
+            setStatus(getString(R.string.saved_cancel), error = true)
+        }
+    }
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) onImage(uri)
     }
@@ -73,8 +84,17 @@ class MainActivity : AppCompatActivity() {
         }
         b.btnRetry.setOnClickListener { bitmap?.let { recognize(it) } }
         b.btnSave.setOnClickListener { saveToContacts() }
-        b.btnClear.setOnClickListener { fill(CardInfo()); setStatus("") }
+        b.btnClear.setOnClickListener { fill(CardInfo()); setStatus(""); b.btnOpenContact.visibility = View.GONE }
         b.btnSettings.setOnClickListener { showSettings() }
+        b.btnOpenContact.setOnClickListener {
+            savedContactUri?.let { uri ->
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, uri))
+                } catch (e: ActivityNotFoundException) {
+                    setStatus(getString(R.string.no_contacts_app), error = true)
+                }
+            }
+        }
         updateMode()
     }
 
@@ -191,7 +211,9 @@ class MainActivity : AppCompatActivity() {
         }
         val intent = Intent(ContactsContract.Intents.Insert.ACTION).apply {
             type = ContactsContract.RawContacts.CONTENT_TYPE
-            if (c.name.isNotBlank()) putExtra(ContactsContract.Intents.Insert.NAME, c.name)
+            // 이름이 없으면 회사명을 이름 자리에 넣어 연락처 목록에서 찾을 수 있게
+            val display = c.name.ifBlank { c.company }
+            if (display.isNotBlank()) putExtra(ContactsContract.Intents.Insert.NAME, display)
             if (c.mobile.isNotBlank()) {
                 putExtra(ContactsContract.Intents.Insert.PHONE, c.mobile)
                 putExtra(ContactsContract.Intents.Insert.PHONE_TYPE, CommonDataKinds.Phone.TYPE_MOBILE)
@@ -235,8 +257,9 @@ class MainActivity : AppCompatActivity() {
             if (data.isNotEmpty()) putParcelableArrayListExtra(ContactsContract.Intents.Insert.DATA, data)
             putExtra("finishActivityOnSaveCompleted", true)
         }
+        b.btnOpenContact.visibility = View.GONE
         try {
-            startActivity(intent)
+            insertContact.launch(intent)
         } catch (e: ActivityNotFoundException) {
             setStatus(getString(R.string.no_contacts_app), error = true)
         }
