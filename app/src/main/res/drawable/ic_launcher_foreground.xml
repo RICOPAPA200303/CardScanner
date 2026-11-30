@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 명함 -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M30,38h48a4,4 0,0 1,4 4v24a4,4 0,0 1,-4 4h-48a4,4 0,0 1,-4 -4v-24a4,4 0,0 1,4 -4z" />
+    <!-- 사람 -->
+    <path android:fillColor="#2448D8"
+        android:pathData="M42,47m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path android:fillColor="#2448D8"
+        android:pathData="M34,62c0,-5 4,-7 8,-7s8,2 8,7z" />
+    <!-- 글줄 -->
+    <path android:fillColor="#2448D8" android:pathData="M55,46h18v3h-18z" />
+    <path android:fillColor="#9DB0F2" android:pathData="M55,53h14v3h-14z" />
+    <path android:fillColor="#9DB0F2" android:pathData="M55,60h16v3h-16z" />
+</vector>
